@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Parthik Chavda – Website List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    [data-theme="dark"]{--bg:#13121a;--bg2:#1a1924;--fg:#f0edf8;--fg2:#8b89a0;--fg3:#4a4860;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);--card:#1a1924;--card-border:rgba(255,255,255,0.09);--nav-bg:rgba(30,28,40,0.92);--nav-border:rgba(255,255,255,0.1);--pill-bg:rgba(255,255,255,0.07);--pill-border:rgba(255,255,255,0.12);--btn-v-bg:#f0edf8;--btn-v-fg:#13121a;--shadow:rgba(0,0,0,0.7)}
+    [data-theme="light"]{--bg:#f4f2ef;--bg2:#ebe9e5;--fg:#111018;--fg2:#5a5870;--fg3:#9a98b0;--border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.13);--card:#ffffff;--card-border:rgba(0,0,0,0.09);--nav-bg:rgba(240,238,234,0.93);--nav-border:rgba(0,0,0,0.1);--pill-bg:rgba(0,0,0,0.05);--pill-border:rgba(0,0,0,0.1);--btn-v-bg:#111018;--btn-v-fg:#f4f2ef;--shadow:rgba(0,0,0,0.15)}
+    body{background:var(--bg);color:var(--fg);font-family:'Nunito',sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s,color .35s}
+    a{color:inherit;text-decoration:none}
+    .nav-wrap{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;justify-content:center;padding:14px 20px 0;pointer-events:none}
+    .nav-pill{pointer-events:all;display:flex;align-items:center;background:var(--nav-bg);border:1px solid var(--nav-border);border-radius:999px;padding:0 10px 0 6px;height:52px;backdrop-filter:blur(18px);width:100%;max-width:720px;box-shadow:0 4px 24px rgba(0,0,0,0.25)}
+    .nav-logo{display:flex;align-items:center;gap:7px;padding:6px 14px 6px 8px;border-radius:999px;transition:background .2s;flex-shrink:0}
+    .nav-logo:hover{background:var(--pill-bg)}
+    .nav-logo-k{width:30px;height:30px;border-radius:50%;background:var(--fg);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:var(--bg)}
+    .nav-logo-text{display:flex;flex-direction:column;line-height:1.1}
+    .nav-logo-top{font-size:12px;font-weight:800;color:var(--fg)}
+    .nav-logo-bot{font-size:12px;font-weight:400;color:var(--fg2)}
+    .nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .theme-btn{width:34px;height:34px;border-radius:50%;background:var(--pill-bg);border:1px solid var(--pill-border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .2s;color:var(--fg2);position:relative;overflow:hidden}
+    .theme-btn:hover{background:var(--border2);transform:scale(1.08);color:var(--fg)}
+    .t-icon{position:absolute;transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .3s;display:flex;align-items:center;justify-content:center}
+    [data-theme="dark"] .t-sun{transform:translateY(0);opacity:1}
+    [data-theme="dark"] .t-moon{transform:translateY(20px);opacity:0}
+    [data-theme="light"] .t-sun{transform:translateY(-20px);opacity:0}
+    [data-theme="light"] .t-moon{transform:translateY(0);opacity:1}
+    #hero{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 3rem;position:relative;overflow:hidden}
+    .hero-stars{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .hstar{position:absolute;border-radius:50%;animation:twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+    @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+    .hero-grid{position:absolute;bottom:0;left:0;right:0;height:65%;pointer-events:none;z-index:0}
+    .hero-grid canvas{width:100%;height:100%}
+    .hero-content{position:relative;z-index:1}
+    .hero-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--fg2);margin-bottom:1.2rem}
+    .hero-title{font-size:clamp(2.8rem,7vw,5.5rem);line-height:.98;font-weight:900;letter-spacing:-.025em;color:var(--fg);margin-bottom:1rem}
+    .hero-sub{font-size:14px;color:var(--fg2);font-weight:500}
+    .hero-count{display:inline-flex;align-items:center;gap:6px;margin-top:.8rem;background:var(--pill-bg);border:1px solid var(--pill-border);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;color:var(--fg2)}
+    .h-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+    .section-wrap{max-width:1020px;margin:0 auto;padding:3.5rem 2rem 5rem}
+    .sec-label{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--fg2);margin-bottom:2rem}
+    .sec-dot{width:5px;height:5px;border-radius:50%;background:#4ade80;opacity:.8}
+    .controls-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:1.75rem}
+    .page-count{font-size:12px;font-weight:700;color:var(--fg2);background:var(--pill-bg);border:1px solid var(--pill-border);border-radius:999px;padding:4px 12px}
+    .controls-right{display:flex;align-items:center;gap:8px}
+    .search-wrap{position:relative}
+    .search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--fg3);pointer-events:none;width:13px;height:13px}
+    .search-input{background:var(--pill-bg);border:1px solid var(--pill-border);border-radius:999px;padding:8px 14px 8px 30px;font-size:13px;color:var(--fg);font-family:'Nunito',sans-serif;width:180px;outline:none;transition:border-color .2s,background .3s}
+    .search-input:focus{border-color:var(--border2);background:var(--bg2)}
+    .search-input::placeholder{color:var(--fg3)}
+    .view-toggle{display:flex;background:var(--pill-bg);border:1px solid var(--pill-border);border-radius:999px;overflow:hidden;padding:3px;gap:2px}
+    .vbtn{background:none;border:none;padding:6px 10px;cursor:pointer;color:var(--fg3);transition:all .2s;display:flex;align-items:center;border-radius:999px}
+    .vbtn.active{background:var(--btn-v-bg);color:var(--btn-v-fg)}
+    .vbtn:hover:not(.active){color:var(--fg);background:var(--border)}
+    .vbtn svg{width:13px;height:13px}
+    .sites-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    @media(max-width:860px){.sites-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:500px){.sites-grid{grid-template-columns:1fr}}
+    .site-card{background:var(--card);border:1px solid var(--card-border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,border-color .3s;animation:cardIn .38s ease both;position:relative}
+    .site-card:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 22px 60px var(--shadow);border-color:var(--border2)}
+    .card-banner{height:88px;display:flex;align-items:center;justify-content:center;font-size:34px;position:relative;flex-shrink:0}
+    .card-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,0.18))}
+    .card-banner-icon{position:relative;z-index:1}
+    .card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+    .card-name{font-size:13.5px;font-weight:700;color:var(--fg);line-height:1.3}
+    .card-desc{font-size:11.5px;color:var(--fg2);font-weight:500;line-height:1.4}
+    .card-file{font-size:11px;color:var(--fg3);font-weight:500}
+    .card-cta{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--fg);background:var(--pill-bg);border:1px solid var(--pill-border);padding:6px 13px;border-radius:999px;align-self:flex-start;pointer-events:none;transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+    .site-card:hover .card-cta{background:var(--border2);transform:translateY(-1px)}
+    .c-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.12);transform:scale(0);animation:cripple .55s ease-out forwards;pointer-events:none;z-index:10}
+    @keyframes cripple{to{transform:scale(4);opacity:0}}
+    .sites-list{display:flex;flex-direction:column}
+    .site-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-bottom:1px solid var(--border);text-decoration:none;color:var(--fg);transition:background .18s;animation:cardIn .3s ease both}
+    .site-row:first-child{border-top:1px solid var(--border);border-radius:12px 12px 0 0}
+    .site-row:last-child{border-radius:0 0 12px 12px}
+    .site-row:hover{background:var(--bg2)}
+    .row-dot{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+    .row-info{flex:1;min-width:0}
+    .row-info h3{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .row-info p{font-size:11.5px;color:var(--fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+    .row-arrow{color:var(--fg3);font-size:15px;flex-shrink:0;transition:transform .2s,color .2s}
+    .site-row:hover .row-arrow{transform:translateX(4px);color:var(--fg)}
+    .hidden{display:none !important}
+    .no-results{text-align:center;color:var(--fg2);padding:50px 20px;font-size:14px;display:none}
+    .loading{text-align:center;color:var(--fg2);padding:50px 20px;font-size:14px}
+    .error-msg{text-align:center;color:#ef4444;padding:50px 20px;font-size:14px;display:none}
+    @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    footer{text-align:center;padding:2.5rem 2rem 3rem;border-top:1px solid var(--border)}
+    .foot-copy{font-size:12px;color:var(--fg2);display:block;margin-bottom:1.2rem}
+    .foot-icons{display:flex;justify-content:center;gap:22px;margin-bottom:1.4rem}
+    .foot-icons a{color:var(--fg3);opacity:.7;transition:opacity .2s,transform .2s,color .2s}
+    .foot-icons a:hover{opacity:1;transform:translateY(-2px);color:var(--fg)}
+    .foot-icons svg{width:18px;height:18px}
+    .foot-top{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:var(--fg2);background:none;border:1px solid var(--border);border-radius:999px;padding:7px 18px;cursor:pointer;transition:background .2s,color .2s}
+    .foot-top:hover{background:var(--pill-bg);color:var(--fg)}
+    #crackerCanvas{position:fixed;inset:0;pointer-events:none;z-index:9999}
+    @media(max-width:560px){.sites-grid{display:none !important}.sites-list{display:flex !important}.view-toggle{display:none}.search-input{width:130px}}
+  </style>
+</head>
+
+<body>
+  <canvas id="crackerCanvas"></canvas>
+  <div class="nav-wrap">
+    <nav class="nav-pill">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-k">P</div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-top">Parthik Chavda</span>
+          <span class="nav-logo-bot">Website List</span>
+        </div>
+      </a>
+      <div class="nav-right">
+        <button class="theme-btn" id="themeBtn" title="Toggle theme">
+          <span class="t-icon t-sun">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </span>
+          <span class="t-icon t-moon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <section id="hero">
+    <div class="hero-stars" id="heroStars"></div>
+    <div class="hero-grid"><canvas id="gridCanvas"></canvas></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Parthik Chavda</p>
+      <h1 class="hero-title">Website<br>List</h1>
+      <p class="hero-sub">All pages in the <strong>websitelist/</strong> folder</p>
+      <div class="hero-count"><span class="h-dot"></span><span id="heroCount">Loading…</span></div>
+    </div>
+  </section>
+
+  <div class="section-wrap" id="sites">
+    <span class="sec-label"><span class="sec-dot"></span>All Pages</span>
+    <div class="controls-row">
+      <span class="page-count" id="pageCount">Loading…</span>
+      <div class="controls-right">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" class="search-input" id="searchInput" placeholder="Search pages…">
+        </div>
+        <div class="view-toggle">
+          <button class="vbtn active" id="gridBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+          </button>
+          <button class="vbtn" id="listBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <circle cx="3.5" cy="6" r="1" fill="currentColor"/>
+              <circle cx="3.5" cy="12" r="1" fill="currentColor"/>
+              <circle cx="3.5" cy="18" r="1" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="loading" id="loadingMsg">Loading sites from JSON…</div>
+    <div class="error-msg" id="errorMsg">⚠️ Could not load sites.json — make sure it's in the same folder as this file.</div>
+    <div class="sites-grid hidden" id="sitesGrid"></div>
+    <div class="sites-list hidden" id="sitesList"></div>
+    <div class="no-results" id="noResults">No pages match your search.</div>
+  </div>
+
+  <footer>
+    <span class="foot-copy">© 2025 Parthik Chavda. All rights reserved.</span>
+    <div class="foot-icons">
+      <a href="https://github.com/parthikchavda" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.744 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+        </svg>
+      </a>
+      <a href="https://www.linkedin.com/in/chavda-parthik/" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+      </a>
+      <a href="mailto:parthikchavda625@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </a>
+    </div>
+    <button class="foot-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+  </footer>
+
+  <script>
+    // ─── Load sites from sites.json ───────────────────────────────────────────
+    // sites.json must be in the SAME folder as this index.html
+    // Each entry needs: file, name, description (optional), icon (emoji), color (hex)
+    // Example:
+    // {
+    //   "sites": [
+    //     { "file": "mypage.html", "name": "My Page", "description": "About this page", "icon": "🌐", "color": "#6366f1" }
+    //   ]
+    // }
+    // ─────────────────────────────────────────────────────────────────────────
+
+    const COLORS = ['#6366f1','#ec4899','#14b8a6','#f59e0b','#22c55e','#3b82f6',
+      '#f97316','#8b5cf6','#06b6d4','#ef4444','#84cc16','#a855f7'];
+    const ICONS  = ['🌐','📄','🔧','📊','🎨','⚡','🗂️','🔬','💡','🎯','🛠️','📐'];
+
+    function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(Math.imul(31,h)+s.charCodeAt(i))|0;return Math.abs(h)}
+    function toName(f){return f.replace(/\.html?$/i,'').replace(/[-_]/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}
+
+    const G   = document.getElementById('sitesGrid');
+    const L   = document.getElementById('sitesList');
+    const NR  = document.getElementById('noResults');
+    const PC  = document.getElementById('pageCount');
+    const LM  = document.getElementById('loadingMsg');
+    const EM  = document.getElementById('errorMsg');
+    const htmlEl = document.documentElement;
+    let allSites = [];
+    let currentView = localStorage.getItem('pv_view') || 'grid';
+
+    // ── Fetch sites.json ──
+    fetch('sites.json')
+      .then(r => { if (!r.ok) throw new Error('Not found'); return r.json(); })
+      .then(data => {
+        LM.style.display = 'none';
+        allSites = (data.sites || []).map((s, i) => {
+          const h = hash(s.file || String(i));
+          return {
+            file:  s.file,
+            name:  s.name  || toName(s.file),
+            desc:  s.description || '',
+            icon:  s.icon  || ICONS[h % ICONS.length],
+            color: s.color || COLORS[h % COLORS.length]
+          };
+        });
+        document.getElementById('heroCount').textContent =
+          allSites.length + ' page' + (allSites.length === 1 ? '' : 's');
+        applyView(currentView);
+        renderAll();
+      })
+      .catch(() => {
+        LM.style.display = 'none';
+        EM.style.display = 'block';
+        document.getElementById('heroCount').textContent = '0 pages';
+        PC.textContent = '0 pages';
+      });
+
+    // ── Theme ──
+    (() => { const t = localStorage.getItem('pv_theme') || 'dark'; htmlEl.setAttribute('data-theme', t); })();
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const n = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', n); localStorage.setItem('pv_theme', n); drawGrid();
+    });
+
+    // ── Stars ──
+    (() => {
+      const c = document.getElementById('heroStars');
+      for (let i = 0; i < 65; i++) {
+        const s = document.createElement('div'); s.className = 'hstar';
+        const op = .3 + Math.random() * .6, sz = 1 + Math.random() * 2.5;
+        s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:rgba(255,255,255,${op});--d:${3+Math.random()*5}s;--dl:${Math.random()*7}s`;
+        c.appendChild(s);
+      }
+    })();
+
+    // ── Grid Canvas ──
+    function drawGrid() {
+      const cv = document.getElementById('gridCanvas'), ctx = cv.getContext('2d');
+      const W = cv.offsetWidth, H = cv.offsetHeight;
+      cv.width = W; cv.height = H; ctx.clearRect(0,0,W,H);
+      const dark = htmlEl.getAttribute('data-theme') === 'dark';
+      ctx.strokeStyle = dark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)'; ctx.lineWidth = .8;
+      const vx = W/2, vy = H*.05;
+      for (let i=0;i<=10;i++){const y=H*(i/10);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+      for (let i=0;i<=18;i++){const bx=(i/18)*W;ctx.beginPath();ctx.moveTo(vx,vy);ctx.lineTo(bx,H);ctx.stroke()}
+    }
+    drawGrid(); window.addEventListener('resize', drawGrid);
+
+    // ── Firecracker ──
+    const cv2 = document.getElementById('crackerCanvas'), ctx2 = cv2.getContext('2d');
+    function szCv(){cv2.width=innerWidth;cv2.height=innerHeight} szCv(); window.addEventListener('resize',szCv);
+    const pts = [];
+    function burst(x,y){
+      const gr=['#22c55e','#4ade80','#86efac','#bbf7d0','#a3e635','#6ee7b7'];
+      for(let i=0;i<32;i++){
+        const a=(Math.PI*2/32)*i+(Math.random()-.5)*.4,sp=2.5+Math.random()*6;
+        pts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(1.5+Math.random()*2),sz:1.5+Math.random()*2.8,
+          alpha:1,color:gr[~~(Math.random()*gr.length)],g:.18+Math.random()*.1,dec:.014+Math.random()*.012});
+      }
+    }
+    (function loop(){
+      ctx2.clearRect(0,0,cv2.width,cv2.height);
+      for(let i=pts.length-1;i>=0;i--){
+        const p=pts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.97;p.alpha-=p.dec;
+        if(p.alpha<=0){pts.splice(i,1);continue}
+        ctx2.globalAlpha=p.alpha;ctx2.fillStyle=p.color;
+        ctx2.beginPath();ctx2.arc(p.x,p.y,p.sz,0,Math.PI*2);ctx2.fill();ctx2.globalAlpha=1;
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    // ── Render ──
+    function renderAll(q=''){
+      const f = q.toLowerCase().trim();
+      const flt = f ? allSites.filter(s=>s.name.toLowerCase().includes(f)||s.file.toLowerCase().includes(f)) : allSites;
+      PC.textContent = flt.length + (flt.length===1?' page':' pages');
+      renderGrid(flt); renderList(flt);
+      NR.style.display = (flt.length===0 && allSites.length>0) ? 'block' : 'none';
+    }
+
+    function renderGrid(items){
+      G.innerHTML='';
+      items.forEach((s,i)=>{
+        const a = document.createElement('a');
+        a.className = 'site-card';
+        a.href = 'websitelist/' + s.file;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.style.animationDelay = (i*45)+'ms';
+        a.innerHTML = `
+          <div class="card-banner" style="background:${s.color}">
+            <span class="card-banner-icon">${s.icon}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-name">${s.name}</div>
+            ${s.desc ? `<div class="card-desc">${s.desc}</div>` : ''}
+            <div class="card-file">${s.file}</div>
+            <span class="card-cta">Open ↗</span>
+          </div>`;
+        a.addEventListener('click', function(e){
+          const r=this.getBoundingClientRect(),sz=Math.max(r.width,r.height);
+          const rp=document.createElement('span');rp.className='c-ripple';
+          rp.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-r.left-sz/2}px;top:${e.clientY-r.top-sz/2}px`;
+          this.appendChild(rp);setTimeout(()=>rp.remove(),600);
+          burst(e.clientX,e.clientY);
+        });
+        G.appendChild(a);
+      });
+    }
+
+    function renderList(items){
+      L.innerHTML='';
+      items.forEach((s,i)=>{
+        const a=document.createElement('a');
+        a.className='site-row';
+        a.href='websitelist/'+s.file;
+        a.target='_blank';
+        a.rel='noopener noreferrer';
+        a.style.animationDelay=(i*35)+'ms';
+        a.innerHTML=`
+          <div class="row-dot" style="background:${s.color}">${s.icon}</div>
+          <div class="row-info"><h3>${s.name}</h3><p>${s.desc || s.file}</p></div>
+          <span class="row-arrow">↗</span>`;
+        L.appendChild(a);
+      });
+    }
+
+    // ── View toggle ──
+    function applyView(v,save){
+      currentView=v; if(save) localStorage.setItem('pv_view',v);
+      const gb=document.getElementById('gridBtn'),lb=document.getElementById('listBtn');
+      if(v==='grid'){
+        G.classList.remove('hidden');L.classList.add('hidden');
+        gb.classList.add('active');lb.classList.remove('active');
+      } else {
+        L.classList.remove('hidden');G.classList.add('hidden');
+        lb.classList.add('active');gb.classList.remove('active');
+      }
+    }
+    document.getElementById('gridBtn').addEventListener('click',()=>{if(innerWidth>560)applyView('grid',true)});
+    document.getElementById('listBtn').addEventListener('click',()=>applyView('list',true));
+    window.addEventListener('resize',()=>{if(innerWidth<=560){G.classList.add('hidden');L.classList.remove('hidden')}else applyView(currentView)});
+    document.getElementById('searchInput').addEventListener('input',e=>renderAll(e.target.value));
+  </script>
+</body>
+</html>

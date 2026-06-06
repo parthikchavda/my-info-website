@@ -1,0 +1,39 @@
+{
+  "sites": [
+    {
+      "file": "tech_updates_2026.html",
+      "name": "tech_updates_2026.html",
+      "description": "2026 Indian Technology Updates in Gujarati",
+      "icon": "🚀",
+      "color": "#6366f1"
+    },
+    {
+      "file": "latest_versions_list.html",
+      "name": "Latest Versions List",
+      "description": "Latest software & technology versions list",
+      "icon": "📋",
+      "color": "#3b82f6"
+    },
+    {
+      "file": "unit_conversion_gujarati.html",
+      "name": "Unit Conversion Gujarati",
+      "description": "Unit conversion reference in Gujarati",
+      "icon": "📐",
+      "color": "#14b8a6"
+    },
+    {
+      "file": "wireless_psi_exam_gujarati.html",
+      "name": "Wireless PSI Exam Gujarati",
+      "description": "Wireless PSI exam preparation guide in Gujarati",
+      "icon": "📡",
+      "color": "#f59e0b"
+    },
+    {
+      "file": "current_affairs_6months.html",
+      "name": "current_affairs_6months.html",
+      "description": "Last 6 months Current Affairs and GK in Gujarati",
+      "icon": "📰",
+      "color": "#22c55e"
+    }
+  ]
+}
